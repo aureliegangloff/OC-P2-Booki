@@ -1,0 +1,576 @@
+/****** General ***********/
+* {
+    font-family: 'Raleway', sans-serif;
+    box-sizing: border-box;
+}
+
+:root {
+    --main-color: #0065FC;
+    --main-bg-color: #F2F2F2;
+    --filter-bg-color: #DEEBFF;
+    --filter-border: #d9d9d9;
+}
+
+.fa-solid {
+    color: var(--main-color);
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 1440px;
+    padding: 0 50px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button{
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.section-title {
+    margin: 0;
+    font-size: 22px;
+}
+
+.card {
+    display: flex;
+    background-color: white;
+    border-radius: 20px;
+    padding: 5px;
+    filter: drop-shadow(0px 3px 15px rgba(0, 0, 0, 0.1));
+
+    img {
+        object-fit: cover;
+    }
+}
+.card-title {
+    font-size: 16px;
+}
+.card-subtitle{
+    font-size: 14px;
+}
+
+.euro {
+    font-weight: 700;
+}
+
+.neutral-star {
+    color: var(--main-bg-color);
+}
+
+/******* Header ********/
+.navbar{
+    height: 79px;
+    display: flex;
+    justify-content: space-between;
+}
+.logo{
+    display: flex;
+
+    img{
+        margin: auto;
+    }
+}
+.nav{
+    ul{
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+    }
+    li{
+        margin-left: 68px;
+    }
+    a{
+        display: block;
+        padding: 14px 0;
+        border-top: 2px solid #fff;
+
+        &:hover, &:active{
+            border-color: var(--main-color);
+            color: var(--main-color);
+        }
+    }
+}
+
+.headline{
+    margin-top: 30px;
+
+    h1{
+        font-size: 22px;
+        margin: 0;
+    }
+    p{
+        margin-top: 8px;
+    }
+}
+/****** Search form ***********/
+.search-form{
+    margin: 35px 0;
+    display: flex;
+    height: 49px;
+    
+    label{
+        border-top-left-radius: 15px;
+        border-bottom-left-radius: 15px;
+        background-color: var(--main-bg-color);
+        width: 50px;
+        text-align: center;
+        
+        i{
+            margin: auto;
+            color: #000;
+            line-height: 49px;
+        }
+    }
+    input[type=search]{
+        border: none;
+        border-top: 1px solid var(--main-bg-color);
+        border-bottom: 1px solid var(--main-bg-color);
+        padding: 14px 24px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+    .search-submit{
+        border-top-right-radius: 15px;
+        border-bottom-right-radius: 15px;
+        background-color: var(--main-color);
+        color: #fff;
+        border: none;
+        font-weight: bold;
+        font-size: 18px;
+        padding: 14px 16px;
+        &:hover{
+            cursor: pointer;
+        }
+
+        i{
+            display: none;
+        }
+    }
+}
+
+/****** Filters ***********/
+.filters-line{
+    display: flex;
+    align-items: center;
+}
+.filters-title{
+    font-weight: bold;
+    font-size: 18px;
+    margin: 0;
+}
+.filters-group{
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 20px;
+    column-gap: 15px;
+    margin-left: 15px;
+
+    button{
+        border: 2px solid var(--filter-border);
+        border-radius: 25px;
+        padding-left: 19px;
+        padding-right: 19px;
+        height: 50px;
+        align-items: center;
+        display: flex;
+        font-weight: bold;
+        font-size: 17px;
+
+
+        &:hover, &:active{
+            background-color: var(--filter-bg-color);
+        }
+        i{
+            margin-right: 10px;
+            font-size: 22px;
+        }
+    }
+}
+.filters-nbresults{
+    margin: 35px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    i{
+        font-size : 10px;
+        width: 24px;
+        line-height: 22px;
+        border-radius: 50%;
+        border: 1px solid var(--filter-border);
+        text-align: center;
+    }
+    p{
+        margin: 0;
+    }
+}
+
+/****** Hebergements And Populaires ***********/
+.hebergements-and-populaires {
+    display: flex;
+    justify-content: space-between;
+
+    section {
+        background-color: var(--main-bg-color);
+        border-radius: 20px;
+        padding: 30px;
+    }
+}
+
+/****** Hebergements ***********/
+.hebergements {
+    width: 65%;
+}
+
+.hebergements-cards{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 30px;
+    grid-auto-rows: 1fr;
+
+    .card {
+        flex-direction: column;
+    }
+    .card-content {
+        margin: 0 8px;
+    }
+    img {
+        height: 114px; /* 124 - 2*5 (border) */
+        width: 100%;
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+    }
+    .card-title {
+        margin-top: 10px;
+        margin-bottom: 0;
+    }
+    .card-subtitle {
+        margin-top: 8px;
+        margin-bottom: 8px;
+    }
+    .card-rating {
+        margin-bottom: 5px;
+    }
+}
+
+.hebergements-link{
+    display: block;
+    font-weight: bold;
+    font-size: 18px;
+    margin-top: 30px;
+}
+
+/****** Populaires ***********/
+.populaires {
+    width: 32%;
+}
+
+.populaires-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.populaires-cards{
+
+    .card {
+        margin-top: 33px;
+    }
+    
+    img {
+        width: 33%;
+        height: 136px;
+        border-top-left-radius: 20px;
+        border-bottom-left-radius: 20px;
+    }
+    
+    .card-content {
+        width: 67%;
+        padding-left: 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    
+    .card-title {
+        margin-top: 10px;
+        margin-bottom: 4px;
+    }
+    
+    .card-subtitle {
+        margin: 0;
+    }
+    
+    .card-rating {
+        margin-bottom: 5px;
+    }
+}
+
+
+/****** Activités ***********/
+.activites{
+    margin-top: 35px;
+    padding: 30px;
+}
+
+.activites-cards{
+    display: flex;
+    gap: 30px;
+    margin-top: 30px;
+
+    & > *{
+        flex: 1;
+    }
+
+    .card {
+        flex-direction: column;
+        padding: 0;
+        margin: 0;
+    }
+
+    img{
+        height: 380px;
+        width: 100%;
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+    }
+    .card-title{
+        margin: 0 19px;
+        display: flex;
+        align-items: center;
+        min-height: 59px;
+        padding: 16px 0;
+    }
+}
+
+/****** Footer ***********/
+footer{
+    background-color: var(--main-bg-color);
+    display: flex;
+
+    ul{
+        padding: 0;
+        margin: 0;
+        list-style: none;
+
+        li{
+            margin-top: 15px;
+        }
+    }
+}
+.footer-col{
+    flex: 1;
+    padding: 20px;
+}
+.footer-title{
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0;
+}
+
+
+/* Responsive */
+
+/****** Media queries ***********/
+/* Medium devices (tablets, less/equal than 1024px) */
+@media (max-width: 1024px) {
+
+    /****** Filters ***********/
+    .filters-line{
+        flex-direction: column;
+        align-items: start;
+    }
+    .filters-title{
+        margin-bottom: 20px;
+    }
+    .filters-group{
+        margin-left: 0;
+
+        button{
+            font-size: 16px;
+        }
+    }
+
+
+    /****** Hébergements et Populaires ***********/
+    .hebergements-and-populaires {
+        flex-direction: column;
+    }
+
+    /****** Hébergements ***********/
+    .hebergements {
+        width: 100%;
+    }
+
+    /****** Populaires ***********/
+    .populaires {
+        width: 100%;
+        margin-top: 50px;
+    }
+    
+    .populaires-cards {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+
+        a {
+            width: 32%;
+        }
+    }    
+    
+    /****** Activités ***********/
+    .activites-cards{
+        img{
+            height: 200px;
+        } 
+        .card-title{
+            min-height: 70px;
+        }
+    }
+
+}
+
+/* Small devices (phones, less than 768px) */
+@media (max-width: 767px) {
+    .main-container{
+        padding: 0;
+    }
+
+    .headline, 
+    .search,
+    .filters{
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    /****** Header ***********/
+    .navbar{
+        height: auto;
+        flex-direction: column;
+    }
+    .logo{
+        padding: 30px;
+    }
+    .nav{ 
+        ul{
+            justify-content: space-around;
+        }
+        li{
+            margin: 0;
+            width: 50%;
+            text-align: center;
+            a{
+                border-top: none;
+                border-bottom: 2px solid var(--main-bg-color);
+            }
+        }
+    }
+
+    /****** Search form ***********/
+    .search-form{
+        input[type=search]{
+            width: calc(100% - 84px);
+            padding: 14px;
+        }
+        .search-submit{
+            width: 49px;
+            border-radius: 15px;
+            margin-left: -15px;
+            box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+
+            i{
+                display: block;
+                color: #fff;
+            }
+            span{
+                display: none;
+            }
+        }
+    }
+
+
+    /******* Filters *******/
+    .filters-group{
+        gap: 20px 10px;
+
+        button{
+            font-size: 14px;
+            padding: 0 15px;
+            width: calc(50% - 5px);
+            word-break: break-word;
+        }
+    }
+
+    /******* Hebergements and populaires *******/
+    .hebergements-and-populaires {
+        flex-direction: column-reverse;
+
+        section{
+            border-radius: 0%;
+            padding: 20px;
+        }
+        .hebergements{
+            background-color: #fff;
+        }
+    }
+
+    /******* Hebergements *******/
+    .hebergements-cards{
+        grid-template-columns: auto;
+    }
+    .hebergements-link{
+        margin-top: 15px;;
+    }
+
+    /******* Populaires *******/
+    .populaires {
+        width: 100%;
+        margin-top: 0;
+    }
+    .populaires-cards{
+        display: block;
+    }
+
+    /****** Activités ******/
+    .activites{
+        margin-bottom: 35px;
+    }
+    .activites-cards{
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 30px;
+
+        .card {
+            margin-top: 0;
+        }
+        img{
+            height: 141px;
+        }
+        .card-title{
+            min-height: 59px;
+        }
+    }
+
+    /****** Footer ******/
+    footer{
+        flex-direction: column;
+        padding: 30px;
+        gap: 50px;
+    }
+    .footer-col{
+        padding: 0;
+    }
+}
